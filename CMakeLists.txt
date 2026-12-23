@@ -80,7 +80,9 @@ endif()
 set(_qt_version "4")
 
 if (${EXTENSION_NAME}_BUILD_SLICER_EXTENSION)
-  if (Slicer_REQUIRED_QT_VERSION VERSION_GREATER "4.9")
+  if (Slicer_REQUIRED_QT_VERSION VERSION_GREATER_EQUAL "6")
+    set(_qt_version "6")
+  elseif (Slicer_REQUIRED_QT_VERSION VERSION_GREATER "4.9")
     set(_qt_version "5")
   endif()
 elseif(DEFINED QT_QMAKE_EXECUTABLE)
@@ -90,7 +92,7 @@ elseif(DEFINED Qt5_DIR)
 endif()
 
 set(3DMetricTools_QT_VERSION ${_qt_version} CACHE STRING "Version of Qt to use")
-set_property(CACHE 3DMetricTools_QT_VERSION PROPERTY STRINGS 4 5)
+set_property(CACHE 3DMetricTools_QT_VERSION PROPERTY STRINGS 4 5 6)
 
 # Select VTK major version based on Qt version
 if(3DMetricTools_QT_VERSION STREQUAL "4")
